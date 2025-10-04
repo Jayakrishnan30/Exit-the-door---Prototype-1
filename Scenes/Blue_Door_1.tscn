@@ -1,0 +1,113 @@
+[gd_scene load_steps=14 format=3 uid="uid://d23q0oeyooj4r"]
+
+[ext_resource type="Script" path="res://Scripts/Blue_door.gd" id="1_af8dv"]
+[ext_resource type="Texture2D" uid="uid://cg2yyh5rkposw" path="res://Assets/Sprites/Blue Door Sprites.png" id="1_fwf70"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_48d0p"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(0, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7p34"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(2048, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl0ap"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(4096, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_obo7k"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(6144, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy1js"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(6144, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyxb7"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(4096, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbwjq"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(2048, 2048, 2048, 2048)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ara85"]
+atlas = ExtResource("1_fwf70")
+region = Rect2(0, 2048, 2048, 2048)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rlqbh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_48d0p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n7p34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl0ap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_obo7k")
+}],
+"loop": false,
+"name": &"Blue Door Close",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yy1js")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyxb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbwjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ara85")
+}],
+"loop": false,
+"name": &"Blue Door Open",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yu75i"]
+size = Vector2(99, 154)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfg80"]
+size = Vector2(99, 154)
+
+[node name="Blue_Door_1" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_af8dv")
+
+[node name="door_1" type="AnimatedSprite2D" parent="."]
+position = Vector2(122.5, 160.25)
+scale = Vector2(0.14502, 0.145264)
+sprite_frames = SubResource("SpriteFrames_rlqbh")
+animation = &"Blue Door Open"
+
+[node name="Door_1_Collision" type="CollisionShape2D" parent="."]
+show_behind_parent = true
+position = Vector2(121.5, 158)
+shape = SubResource("RectangleShape2D_yu75i")
+
+[node name="bg_area" type="Area2D" parent="."]
+position = Vector2(125, 163)
+collision_layer = 4
+collision_mask = 2
+
+[node name="teleport_pt" type="Marker2D" parent="bg_area"]
+position = Vector2(1, -2)
+
+[node name="bg_area_collision" type="CollisionShape2D" parent="bg_area"]
+show_behind_parent = true
+position = Vector2(-3.5, -5)
+shape = SubResource("RectangleShape2D_kfg80")
+debug_color = Color(1, 0.0121528, 0.0168163, 0.42)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="door_opened" from="." to="." method="_on_door_opened"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]

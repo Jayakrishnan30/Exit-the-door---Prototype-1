@@ -1,0 +1,59 @@
+[gd_scene load_steps=9 format=3 uid="uid://mmjq3gv867el"]
+
+[ext_resource type="Texture2D" uid="uid://bg8x2cgu5eg5r" path="res://Assets/Sprites/slime_purple.png" id="1_h8p0m"]
+[ext_resource type="Script" path="res://Scripts/Char.gd" id="2_jqyx4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_latfd"]
+atlas = ExtResource("1_h8p0m")
+region = Rect2(0, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4bgpc"]
+atlas = ExtResource("1_h8p0m")
+region = Rect2(24, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_718qs"]
+atlas = ExtResource("1_h8p0m")
+region = Rect2(48, 24, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wno66"]
+atlas = ExtResource("1_h8p0m")
+region = Rect2(72, 24, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stq8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_latfd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4bgpc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_718qs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wno66")
+}],
+"loop": true,
+"name": &"Char_idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iy7ef"]
+size = Vector2(14, 12)
+
+[node name="character" type="AnimatedSprite2D"]
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_stq8l")
+animation = &"Char_idle"
+autoplay = "Char_idle"
+frame_progress = 0.0351272
+script = ExtResource("2_jqyx4")
+
+[node name="Area2D" type="Area2D" parent="." groups=["char"]]
+collision_layer = 2
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_iy7ef")

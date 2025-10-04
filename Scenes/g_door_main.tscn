@@ -1,0 +1,135 @@
+[gd_scene load_steps=16 format=3 uid="uid://b2uo46vf83n3s"]
+
+[ext_resource type="Texture2D" uid="uid://dfqgu7x7gffpm" path="res://Assets/Sprites/green_door_sprites_wo_bg.png" id="2_hsye0"]
+[ext_resource type="Script" path="res://Scripts/g_door_bg.gd" id="3_k7ph4"]
+[ext_resource type="Texture2D" uid="uid://c2u8ocgt5liwl" path="res://Assets/Sprites/purple_bg.png" id="4_3qex8"]
+
+[sub_resource type="GDScript" id="GDScript_gk1np"]
+script/source = "extends Area2D
+
+signal door_demo_opened(door)
+signal g_doorbg(bg)
+
+@onready var door_demo_colli = $door_demo_colli
+@onready var door_demo_anim = $door_demo_anim
+
+var door_open = false
+
+func _input_event(viewport, event, shape_idx):
+	if event.is_action_pressed(\"click_action\"):
+		if not door_open:
+			door_demo_anim.play(\"door_open_g\")
+			door_open = true
+			#$purple_door_collision.set_deferred(\"disabled\", true)
+			#$lvl2_bg_collision.set_deferred(\"disabled\", false)
+			emit_signal(\"door_demo_opened\", self)
+			print(\"door_clicked\")
+			if door_open == true:
+				await get_tree().create_timer(0.7).timeout
+				door_demo_anim.play(\"door_close_g\")
+				#for gdoors in get_tree().get_nodes_in_group(\"green_doors\"):
+					#gdoors.close()
+				door_open = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_swyme"]
+size = Vector2(171, 265)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu8ry"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(0, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0yh2"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(512, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a68cf"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(1024, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x37g6"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(1536, 512, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_br7g7"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(0, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thsti"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(512, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_867xx"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(1024, 0, 512, 512)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hfa2n"]
+atlas = ExtResource("2_hsye0")
+region = Rect2(1536, 0, 512, 512)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w3ybd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu8ry")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0yh2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a68cf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x37g6")
+}],
+"loop": false,
+"name": &"door_close_g",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br7g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thsti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_867xx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hfa2n")
+}],
+"loop": false,
+"name": &"door_open_g",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glspg"]
+size = Vector2(168, 264)
+
+[node name="g_door_Demo" type="Area2D"]
+script = SubResource("GDScript_gk1np")
+
+[node name="door_demo_colli" type="CollisionShape2D" parent="."]
+position = Vector2(-2.5, -3.5)
+shape = SubResource("RectangleShape2D_swyme")
+
+[node name="door_demo_anim" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_w3ybd")
+animation = &"door_open_g"
+
+[node name="g_door_bg" type="Area2D" parent="."]
+show_behind_parent = true
+position = Vector2(3, 0)
+script = ExtResource("3_k7ph4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="g_door_bg"]
+position = Vector2(-4, -3)
+shape = SubResource("RectangleShape2D_glspg")
+
+[node name="Sprite2D" type="Sprite2D" parent="g_door_bg"]
+position = Vector2(0, 1)
+scale = Vector2(8, 8)
+texture = ExtResource("4_3qex8")
+
+[node name="Marker2D" type="Marker2D" parent="g_door_bg"]

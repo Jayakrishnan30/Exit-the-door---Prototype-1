@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://bjeeyjngvo5fe"]
+
+[ext_resource type="Texture2D" uid="uid://b3rmwpfxfdamv" path="res://Assets/Sprites/Reset.png" id="1_m0smx"]
+[ext_resource type="Script" path="res://Scripts/reset_button.gd" id="2_8vytm"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_ohd52"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvmg6"]
+atlas = ExtResource("1_m0smx")
+region = Rect2(6, 7, 51, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3uk1g"]
+atlas = ExtResource("1_m0smx")
+region = Rect2(70, 7, 51, 50)
+
+[node name="Reset_button" type="TextureButton"]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+toggle_mode = true
+button_group = SubResource("ButtonGroup_ohd52")
+texture_normal = SubResource("AtlasTexture_qvmg6")
+texture_pressed = SubResource("AtlasTexture_3uk1g")
+stretch_mode = 0
+script = ExtResource("2_8vytm")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

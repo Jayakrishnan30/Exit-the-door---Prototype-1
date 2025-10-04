@@ -1,0 +1,92 @@
+[gd_scene load_steps=13 format=3 uid="uid://cxsv5gshlnort"]
+
+[ext_resource type="Script" path="res://Scripts/purple_door.gd" id="1_8hxss"]
+[ext_resource type="Texture2D" uid="uid://c2rjg1tdqlwqn" path="res://Assets/Sprites/Purple_Door_sprites.png" id="1_eyw6r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cn10"]
+size = Vector2(85, 132)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boxvy"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(0, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_golxk"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(256, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drua8"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(512, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qu14k"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(768, 256, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_imu7x"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0p1g"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_030ip"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvgko"]
+atlas = ExtResource("1_eyw6r")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rsken"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_boxvy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_golxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drua8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qu14k")
+}],
+"loop": false,
+"name": &"purple_door_close",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imu7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0p1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_030ip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvgko")
+}],
+"loop": false,
+"name": &"purple_door_open",
+"speed": 15.0
+}]
+
+[node name="purple_door" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_8hxss")
+
+[node name="purple_door_collision" type="CollisionShape2D" parent="."]
+position = Vector2(-1.5, -2)
+shape = SubResource("RectangleShape2D_3cn10")
+
+[node name="purple_door_anim" type="AnimatedSprite2D" parent="."]
+z_index = 3
+sprite_frames = SubResource("SpriteFrames_rsken")
+animation = &"purple_door_open"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

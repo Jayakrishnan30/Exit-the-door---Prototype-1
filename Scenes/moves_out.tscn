@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://p5tqmqo8rpwr"]
+
+[node name="moves_out" type="Label"]
+text = "Oops! Out of Moves
+Retry"
+horizontal_alignment = 1

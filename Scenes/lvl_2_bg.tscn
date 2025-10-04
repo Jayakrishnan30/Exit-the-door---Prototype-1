@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dip4mbaeodm2t"]
+
+[ext_resource type="Script" path="res://Scripts/lvl_3_bg.gd" id="1_kw2qx"]
+[ext_resource type="Texture2D" uid="uid://c2u8ocgt5liwl" path="res://Assets/Sprites/purple_bg.png" id="1_obn5e"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jvakt"]
+size = Vector2(20.8333, 32.5)
+
+[node name="lvl3_bg" type="Area2D"]
+top_level = true
+light_mask = 4
+visibility_layer = 2
+z_index = 1
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_kw2qx")
+
+[node name="lvl2_bg_collision" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_jvakt")
+
+[node name="green_telept" type="Marker2D" parent="."]
+top_level = true
+scale = Vector2(0.5, 0.5)
+
+[node name="bg" type="Sprite2D" parent="."]
+texture = ExtResource("1_obn5e")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
+[connection signal="purple_bg" from="." to="." method="_on_purple_bg"]
